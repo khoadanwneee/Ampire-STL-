@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q4 - Export Database | Ampere Computing</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='css/main.css')}}">
+</head>
+<body>
+    <div class="page-container">
+        <nav class="breadcrumb">
+            <span class="breadcrumb-item">
+                <a href="/" class="breadcrumb-link">Home</a>
+            </span>
+            <span class="breadcrumb-item">
+                <span class="breadcrumb-current">Q4 - Export Database</span>
+            </span>
+        </nav>
+
+        <header class="page-header">
+            <h1 class="page-title">Q4: Export Database to JSON</h1>
+            <p class="page-description">All database tables have been exported to JSON format.</p>
+        </header>
+
+        <section class="export-info">
+            <p><strong>Export Directory:</strong> <code class="export-path">{{export_path}}</code></p>
+            <p><strong>All Data File:</strong> <code class="export-path">{{all_data_path}}</code></p>
+        </section>
+
+        <section class="section-card">
+            <div class="section-header">
+                <h2 class="section-title">Export Summary</h2>
+                <p class="section-subtitle">Overview of exported tables, row counts, columns, and file paths.</p>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Table</th>
+                            <th>Rows</th>
+                            <th>Columns</th>
+                            <th>File Path</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for table, info in export_summary.items() %}
+                        <tr>
+                            <td>{{table}}</td>
+                            <td>{{info["num_rows"]}}</td>
+                            <td class="text-small">{{info["columns"] | join(", ")}}</td>
+                            <td class="font-mono text-small">{{info["file_path"]}}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

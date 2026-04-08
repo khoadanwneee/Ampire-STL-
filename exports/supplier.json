@@ -1,0 +1,17 @@
+[
+    {
+        "id": 1,
+        "name": "North",
+        "location": "Ha Noi"
+    },
+    {
+        "id": 2,
+        "name": "Central",
+        "location": "Da Nang"
+    },
+    {
+        "id": 3,
+        "name": "South",
+        "location": "Ho Chi Minh"
+    }
+]

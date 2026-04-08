@@ -1,0 +1,51 @@
+[
+    {
+        "id": 1,
+        "facility_id": 1,
+        "product_id": 5,
+        "quantity": 50,
+        "order_date": "2026-03-01"
+    },
+    {
+        "id": 2,
+        "facility_id": 1,
+        "product_id": 6,
+        "quantity": 50,
+        "order_date": "2026-03-01"
+    },
+    {
+        "id": 3,
+        "facility_id": 3,
+        "product_id": 5,
+        "quantity": 50,
+        "order_date": "2026-04-01"
+    },
+    {
+        "id": 4,
+        "facility_id": 3,
+        "product_id": 6,
+        "quantity": 50,
+        "order_date": "2026-04-01"
+    },
+    {
+        "id": 5,
+        "facility_id": 2,
+        "product_id": 5,
+        "quantity": 200,
+        "order_date": "2025-11-01"
+    },
+    {
+        "id": 6,
+        "facility_id": 2,
+        "product_id": 5,
+        "quantity": 300,
+        "order_date": "2026-04-01"
+    },
+    {
+        "id": 7,
+        "facility_id": 2,
+        "product_id": 5,
+        "quantity": 50,
+        "order_date": "2025-12-01"
+    }
+]

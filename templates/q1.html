@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q1 - All Data | Ampere Computing</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='css/main.css')}}">
+</head>
+<body>
+    <div class="page-container">
+        <nav class="breadcrumb">
+            <span class="breadcrumb-item">
+                <a href="/" class="breadcrumb-link">Home</a>
+            </span>
+            <span class="breadcrumb-item">
+                <span class="breadcrumb-current">Q1 - All Data</span>
+            </span>
+        </nav>
+
+        <header class="page-header">
+            <h1 class="page-title">Q1: All Data Overview</h1>
+            <p class="page-description">Comprehensive view of all database tables: facilities, suppliers, products, warehouse inventory, and consumption records.</p>
+        </header>
+
+        <div class="dashboard-grid">
+            <article class="dashboard-card">
+                <h2>Facility</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>id</th>
+                                <th>name</th>
+                                <th>location</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in facilities %}
+                            <tr>
+                                <td>{{row["id"]}}</td>
+                                <td>{{row["name"]}}</td>
+                                <td>{{row["location"]}}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+
+            <article class="dashboard-card">
+                <h2>Supplier</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>id</th>
+                                <th>name</th>
+                                <th>location</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in suppliers %}
+                            <tr>
+                                <td>{{row["id"]}}</td>
+                                <td>{{row["name"]}}</td>
+                                <td>{{row["location"]}}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+
+            <article class="dashboard-card dashboard-card-wide">
+                <h2>Product</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>id</th>
+                                <th>name</th>
+                                <th>category_name</th>
+                                <th>supplier_id</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in products %}
+                            <tr>
+                                <td>{{row["id"]}}</td>
+                                <td>{{row["name"]}}</td>
+                                <td>{{row["category_name"]}}</td>
+                                <td>{{row["supplier_id"]}}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+
+            <article class="dashboard-card dashboard-card-wide">
+                <h2>Warehouse</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>id</th>
+                                <th>facility_id</th>
+                                <th>product_id</th>
+                                <th>quantity</th>
+                                <th>import_date</th>
+                                <th>exp_date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in warehouses %}
+                            <tr>
+                                <td>{{row["id"]}}</td>
+                                <td>{{row["facility_id"]}}</td>
+                                <td>{{row["product_id"]}}</td>
+                                <td>{{row["quantity"]}}</td>
+                                <td>{{row["import_date"]}}</td>
+                                <td>{{row["exp_date"]}}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+
+            <article class="dashboard-card dashboard-card-wide">
+                <h2>Consumption</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>id</th>
+                                <th>facility_id</th>
+                                <th>product_id</th>
+                                <th>quantity</th>
+                                <th>order_date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in consumptions %}
+                            <tr>
+                                <td>{{row["id"]}}</td>
+                                <td>{{row["facility_id"]}}</td>
+                                <td>{{row["product_id"]}}</td>
+                                <td>{{row["quantity"]}}</td>
+                                <td>{{row["order_date"]}}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+        </div>
+    </div>
+</body>
+</html>
